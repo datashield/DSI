@@ -60,7 +60,7 @@
 #' @keywords internal
 .newProgress <- function(format = "  :what [:bar] :percent /:elapsed", clear = getOption("datashield.progress.clear", FALSE), total, width = 100) {
   pb <- progress::progress_bar$new(format = format, clear = clear, total = total, width = width, show_after = 0)
-  pb$tick(0, tokens = list(what = ''))
+  if (getOption("datashield.progress", TRUE)) pb$tick(0, tokens = list(what = ''))
   pb
 }
 
